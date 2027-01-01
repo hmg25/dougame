@@ -171,7 +171,7 @@ export function detectGameRoots(tree: TreeEntry[], explicitSubpath?: string): st
 }
 
 async function downloadFile(url: string, destPath: string): Promise<number> {
-  const res = await fetchWithTimeout(url, {}, 15000);
+  const res = await fetchWithTimeout(url, {}, 45000);
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
   const buf = Buffer.from(await res.arrayBuffer());
   fs.mkdirSync(path.dirname(destPath), { recursive: true });

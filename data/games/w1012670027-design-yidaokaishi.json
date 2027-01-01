@@ -1,0 +1,26 @@
+{
+  "slug": "w1012670027-design-yidaokaishi",
+  "title": "一刀开石",
+  "summary": "沉浸式 3D 赌石切玉体验：观皮壳、选原石、一刀切开看涨跌，感受开出帝王绿的心跳瞬间。",
+  "category": "simulation",
+  "tags": [
+    "赌石切玉",
+    "3D",
+    "模拟经营",
+    "一指可玩"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/w1012670027-design-yidaokaishi/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/w1012670027-design-yidaokaishi.jpg",
+  "sourceRepo": "w1012670027-design/yidaokaishi",
+  "sourceUrl": "https://github.com/w1012670027-design/yidaokaishi",
+  "author": "w1012670027-design",
+  "authorUrl": "https://github.com/w1012670027-design",
+  "license": "Unspecified",
+  "stars": 0,
+  "featured": true,
+  "featuredOrder": 3,
+  "featuredNote": "3D 赌石切玉爆款",
+  "addedAt": "2027-01-01T15:52:09.018Z"
+}

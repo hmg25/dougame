@@ -245,7 +245,16 @@ export async function ingestLocalBundle(opts: {
   const coverPath = path.join(TMP_DIR, 'covers', `${opts.slug}.jpg`);
 
   fs.rmSync(workDir, { recursive: true, force: true });
-  fs.cpSync(opts.sourceDir, workDir, { recursive: true });
+  fs.cpSync(opts.sourceDir, workDir, {
+    recursive: true,
+    filter: (src) => {
+      const rel = path.relative(opts.sourceDir, src);
+      if (!rel) return true;
+      return !/(^|\/)(\.git|\.github|\.dy|node_modules|tests?|qa|docs?|screenshots?|legacy|tools)(\/|$)/i.test(
+        rel.split(path.sep).join('/')
+      );
+    },
+  });
 
   const shimInfo = inspectAndInjectShim(workDir, opts.slug);
   const classified = await classifyGame({

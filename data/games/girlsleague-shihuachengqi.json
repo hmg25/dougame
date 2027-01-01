@@ -1,0 +1,27 @@
+{
+  "slug": "girlsleague-shihuachengqi",
+  "title": "十花成器 · 插花",
+  "summary": "中式雅致插花手艺体验：选瓶、修枝、构图落花，在手机竖屏里亲手完成一件东方花艺器物。",
+  "category": "craft",
+  "tags": [
+    "插花",
+    "手艺",
+    "东方美学",
+    "一指可玩"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/girlsleague-shihuachengqi/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/girlsleague-shihuachengqi.jpg",
+  "sourceRepo": "girlsleague/shihuachengqi",
+  "sourceUrl": "https://github.com/girlsleague/shihuachengqi",
+  "author": "girlsleague",
+  "authorUrl": "https://github.com/girlsleague",
+  "license": "Unspecified",
+  "stars": 0,
+  "featured": true,
+  "featuredOrder": 2,
+  "featuredNote": "中式雅致插花手作",
+  "addedAt": "2027-01-01T15:51:55.536Z"
+}
