@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlayStage from '../../components/PlayStage.astro';
+import GameCard from '../../components/GameCard.astro';
+import { getRelatedGames, loadAllGames } from '../../lib/catalog';
+import type { GameEntry } from '../../types/game';
+
+export function getStaticPaths() {
+  const games = loadAllGames();
+  return games.map((game) => ({
+    params: { slug: game.slug },
+    props: { game, related: getRelatedGames(games, game, 4) },
+  }));
+}
+
+interface Props {
+  game: GameEntry;
+  related: GameEntry[];
+}
+
+const { game, related } = Astro.props;
+---
+
+<BaseLayout
+  title={`${game.title} · 在线试玩 | DouGame`}
+  description={`${game.summary} — 开源作者 @${game.author}，在 DouGame 浏览器直接开玩。`}
+  ogImage={game.coverUrl}
+  compactHeader={true}
+>
+  <PlayStage game={game} />
+
+  {related.length > 0 && (
+    <section class="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6 lg:px-8">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold tracking-tight text-[var(--text-primary)]">同类推荐 · 继续玩一局</h2>
+        <a href="/#catalog" class="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          查看全部 →
+        </a>
+      </div>
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {related.map((item) => <GameCard game={item} />)}
+      </div>
+    </section>
+  )}
+</BaseLayout>

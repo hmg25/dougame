@@ -1,0 +1,26 @@
+{
+  "slug": "zhangsscc99-nail-salon",
+  "title": "急速美甲室",
+  "summary": "化身人气美甲师，按顾客要求快速修甲、涂色、贴钻，在倒计时内完成精致作品。",
+  "category": "craft",
+  "tags": [
+    "美甲",
+    "手艺",
+    "治愈"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/zhangsscc99-nail-salon/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/zhangsscc99-nail-salon.jpg",
+  "sourceRepo": "zhangsscc99/nail-salon",
+  "sourceUrl": "https://github.com/zhangsscc99/nail-salon",
+  "sourceCommit": "3ec0ddd72e39",
+  "author": "zhangsscc99",
+  "authorUrl": "https://github.com/zhangsscc99",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:37:40.439Z",
+  "updatedAt": "2026-12-13T16:52:22Z",
+  "bundleSizeKb": 413
+}

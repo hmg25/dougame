@@ -1,0 +1,26 @@
+{
+  "slug": "wangqingyi98-water-cup",
+  "title": "水杯极限挑战",
+  "summary": "精准拿捏松手停水的毫秒瞬间，在 8 种不同口径异形杯里挑战差一毫米满杯的极限成绩。",
+  "category": "decompress",
+  "tags": [
+    "倒水挑战",
+    "精准判定",
+    "一指可玩"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/wangqingyi98-water-cup/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/wangqingyi98-water-cup.jpg",
+  "sourceRepo": "wangqingyi98/douyin-xiaozhan-internal",
+  "sourceUrl": "https://github.com/wangqingyi98/douyin-xiaozhan-internal/tree/main/games/water-cup",
+  "sourceSubpath": "games/water-cup",
+  "sourceCommit": "842f7e635701",
+  "author": "wangqingyi98",
+  "authorUrl": "https://github.com/wangqingyi98",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:29:31.854Z",
+  "updatedAt": "2026-12-30T01:37:53Z",
+  "bundleSizeKb": 13
+}

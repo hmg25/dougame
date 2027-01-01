@@ -1,0 +1,50 @@
+---
+const repoUrl = 'https://github.com/hmg25/dougame';
+const submitIssueUrl = `${repoUrl}/issues/new?template=submit-game.yml`;
+const takedownIssueUrl = `${repoUrl}/issues/new?template=takedown-request.yml`;
+---
+
+<footer class="mt-16 border-t border-[var(--surface-border)] bg-[var(--surface-card)]/60">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <div class="flex items-center gap-2 text-sm font-bold text-[var(--text-primary)]">
+          <span>DouGame · dougame.fun</span>
+          <span class="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+            开源社区聚合站
+          </span>
+        </div>
+        <p class="mt-2 max-w-2xl text-xs leading-relaxed text-[var(--text-secondary)]">
+          本站自动搜集并精选 GitHub 公开的抖音小站 H5 互动小游戏，所有游戏均保留原作者署名、开源协议与源码直链。
+          所有作品版权归原作者所有，本站仅提供浏览器兼容层与在线试玩托管；如作者希望更新或下架作品，请随时通过下方通道联系，我们会第一时间处理。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+        <a
+          href={submitIssueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-2 text-[var(--text-primary)] transition hover:bg-[var(--surface-muted)]"
+        >
+          提交开源游戏
+        </a>
+        <a
+          href={takedownIssueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-2 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+        >
+          版权归属 / 申请下架
+        </a>
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-2 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+        >
+          GitHub 仓库
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

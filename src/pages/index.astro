@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedHero from '../components/FeaturedHero.astro';
+import CatalogExplorer from '../components/CatalogExplorer.astro';
+import { CATEGORIES, getCategoryCounts, getFeaturedGames, loadAllGames } from '../lib/catalog';
+
+const allGames = loadAllGames();
+const featuredGames = getFeaturedGames(allGames, 5);
+const counts = getCategoryCounts(allGames);
+---
+
+<BaseLayout
+  title="DouGame · 抖音小站开源互动游戏聚合馆"
+  description="汇聚 GitHub 开源的抖音小站精品 H5 互动小游戏，支持解压触感、手艺创作、益智解谜、反应街机分类筛选，打开浏览器即刻开玩。"
+>
+  <FeaturedHero games={featuredGames} />
+  <CatalogExplorer games={allGames} categories={CATEGORIES} counts={counts} />
+</BaseLayout>

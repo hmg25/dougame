@@ -1,0 +1,27 @@
+{
+  "slug": "176zane-game",
+  "title": "云端叠楼",
+  "summary": "看准吊钩摆动时机一指精准落楼，在云海之上把高塔一寸寸叠到天际。",
+  "category": "puzzle",
+  "tags": [
+    "叠叠乐",
+    "精准时机",
+    "一指可玩"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/176zane-game/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/176zane-game.jpg",
+  "sourceRepo": "176zane/cloud-tower",
+  "sourceUrl": "https://github.com/176zane/cloud-tower/tree/main/game",
+  "sourceSubpath": "game",
+  "sourceCommit": "fa1fee7c14ab",
+  "author": "176zane",
+  "authorUrl": "https://github.com/176zane",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:40:36.762Z",
+  "updatedAt": "2026-12-30T08:19:05Z",
+  "bundleSizeKb": 179
+}

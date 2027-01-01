@@ -1,0 +1,25 @@
+{
+  "slug": "brianwang1226-douyin-xiaozhan-demo",
+  "title": "捏捏解压馆",
+  "summary": "专为 9:16 竖屏打造的软萌捏捏乐解压体验，随时戳一戳、揉一揉释放坏情绪。",
+  "category": "decompress",
+  "tags": [
+    "捏捏乐",
+    "解压",
+    "治愈"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/brianwang1226-douyin-xiaozhan-demo/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/brianwang1226-douyin-xiaozhan-demo.jpg",
+  "sourceRepo": "brianwang1226/douyin-xiaozhan-demo",
+  "sourceUrl": "https://github.com/brianwang1226/douyin-xiaozhan-demo",
+  "sourceCommit": "b57c4016e259",
+  "author": "brianwang1226",
+  "authorUrl": "https://github.com/brianwang1226",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:34:28.728Z",
+  "updatedAt": "2026-12-22T02:07:54Z",
+  "bundleSizeKb": 7
+}

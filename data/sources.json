@@ -1,0 +1,144 @@
+{
+  "searchQueries": [
+    "douyin-xiaozhan in:name,description",
+    "抖音小站 in:description",
+    "douyin-station-game in:name,description",
+    "openplay.json douyin"
+  ],
+  "seedRepos": [
+    {
+      "repo": "wangqingyi98/douyin-xiaozhan-internal",
+      "type": "monorepo",
+      "subpaths": [
+        "internal/douyin-crafts/2026-12-29/blue-kiln",
+        "internal/douyin-crafts/2026-12-29/lacquer-fan",
+        "internal/douyin-crafts/2026-12-29/cloisonne",
+        "internal/douyin-crafts/2026-12-29/tie-dye",
+        "games/water-cup",
+        "games/cappuccino",
+        "games/carpet-wash"
+      ]
+    },
+    {
+      "repo": "RenJW418/pocket-4399-douyin",
+      "type": "monorepo",
+      "subpaths": [
+        "games/01-power-wash",
+        "games/02-perfect-pour",
+        "games/03-perfect-cut",
+        "games/04-boss-coming",
+        "games/05-human-bench",
+        "games/06-60s-survivor"
+      ]
+    },
+    {
+      "repo": "w1012670027-design/yidaokaishi",
+      "type": "single"
+    },
+    {
+      "repo": "brianwang1226/douyin-xiaozhan-demo",
+      "type": "single"
+    },
+    {
+      "repo": "ruanbw/jelly-squish-douyin",
+      "type": "single"
+    },
+    {
+      "repo": "Zekiwest/curio-restore",
+      "type": "single"
+    },
+    {
+      "repo": "Zekiwest/neon-screw-drop",
+      "type": "single"
+    },
+    {
+      "repo": "Zekiwest/plop-toys-mobile",
+      "type": "single"
+    },
+    {
+      "repo": "a3554059/douyin-magic-sort",
+      "type": "single"
+    },
+    {
+      "repo": "a3554059/douyin-perfect-pour",
+      "type": "single"
+    },
+    {
+      "repo": "zhangsscc99/luosifen-shop",
+      "type": "single"
+    },
+    {
+      "repo": "zhangsscc99/nail-salon",
+      "type": "single"
+    },
+    {
+      "repo": "zhangsscc99/krabby-patty-diner",
+      "type": "single"
+    },
+    {
+      "repo": "zhangsscc99/untangle",
+      "type": "single"
+    },
+    {
+      "repo": "ziyang-aa/capybara-slice",
+      "type": "single"
+    },
+    {
+      "repo": "ziyang-aa/soul-polygraph",
+      "type": "single"
+    },
+    {
+      "repo": "haimian01/douyin-car-wash",
+      "type": "single"
+    },
+    {
+      "repo": "feihu1991/popit-xiaozhan",
+      "type": "single"
+    },
+    {
+      "repo": "176zane/yu-jian-chuan-yun",
+      "type": "single"
+    },
+    {
+      "repo": "176zane/cloud-tower",
+      "type": "single"
+    },
+    {
+      "repo": "RichardoMYUE/mosquito-slap",
+      "type": "single"
+    },
+    {
+      "repo": "RichardoMYUE/champagne",
+      "type": "single"
+    }
+  ],
+  "blockedRepos": [
+    "AllenZhan0707/douyin-xiaozhan-planner-skill",
+    "ecoai-xing/douyin-xiaozhan-game-dev-skill",
+    "lw24-1936/dsh-douyin-game-studio",
+    "baihao2006-boop/douyin-xiaozhan-porting",
+    "xiaoheibro/cuipi-nienie-skill",
+    "xiaoheibro/xiaoyouxi-chuangyi-skill",
+    "ybli-code/douyin-studio-skill",
+    "okbug/create-openplay",
+    "zeki123/douyin-xiaozhan",
+    "wangqingyi98/douyin-xiaozhan-lab",
+    "L-hailong/github-games"
+  ],
+  "nonGameNamePatterns": [
+    "skill",
+    "planner",
+    "porting",
+    "template",
+    "boilerplate",
+    "cli",
+    "sdk",
+    "crawler",
+    "spider",
+    "downloader",
+    "recorder",
+    "analyzer",
+    "mcp",
+    "bot"
+  ]
+}

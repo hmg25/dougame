@@ -1,0 +1,93 @@
+---
+import type { GameEntry } from '../types/game';
+import { CATEGORY_MAP } from '../lib/catalog';
+import { formatOrientation } from '../lib/format';
+
+interface Props {
+  game: GameEntry;
+}
+
+const { game } = Astro.props;
+const cat = CATEGORY_MAP[game.category];
+---
+
+<article
+  class="game-card gallery-card group relative flex flex-col overflow-hidden rounded-2xl"
+  data-slug={game.slug}
+  data-category={game.category}
+  data-orientation={game.orientation}
+  data-featured={game.featured ? '1' : '0'}
+  data-featured-order={String(game.featuredOrder ?? 999)}
+  data-added={game.addedAt}
+  data-stars={String(game.stars || 0)}
+  data-search={`${game.title} ${game.summary} ${game.author} ${(game.tags || []).join(' ')} ${cat?.name || ''}`.toLowerCase()}
+>
+  <a href={`/game/${game.slug}`} class="flex flex-1 flex-col">
+    <div class="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface-muted)]">
+      <img
+        src={game.coverUrl}
+        alt={game.title}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      />
+      <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-2.5">
+        <span
+          class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold shadow-sm backdrop-blur-md"
+          style={`background-color: rgba(255,255,255,0.92); color: ${cat?.accent || '#111827'};`}
+        >
+          {cat?.name || game.category}
+        </span>
+        <span class="rounded-full bg-slate-950/60 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-md">
+          {formatOrientation(game.orientation)}
+        </span>
+      </div>
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/0 opacity-0 transition duration-200 group-hover:bg-slate-950/25 group-hover:opacity-100">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow-lg">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+          </svg>
+          <span>开始试玩</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-1 flex-col p-4">
+      <div class="flex items-start justify-between gap-2">
+        <h3 class="line-clamp-1 text-base font-bold text-[var(--text-primary)] group-hover:text-sky-600 dark:group-hover:text-sky-400">
+          {game.title}
+        </h3>
+        {game.isDouyinXiaozhan && (
+          <span
+            title="抖音小站原生格式（已适配浏览器兼容层）"
+            class="shrink-0 rounded-md bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]"
+          >
+            小站
+          </span>
+        )}
+      </div>
+
+      <p class="mt-1 line-clamp-2 flex-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+        {game.summary}
+      </p>
+
+      <div class="mt-3.5 flex items-center justify-between border-t border-[var(--surface-border)] pt-2.5 text-[11px] text-[var(--text-tertiary)]">
+        <span class="truncate font-medium">@{game.author}</span>
+        <div class="flex shrink-0 items-center gap-2.5 tabular-nums">
+          <span class="inline-flex items-center gap-1" title="游玩次数">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+            <span class="stat-plays">0</span>
+          </span>
+          <span class="inline-flex items-center gap-1" title="点赞数">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
+            </svg>
+            <span class="stat-likes">0</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </a>
+</article>

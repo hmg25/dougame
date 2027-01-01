@@ -1,0 +1,76 @@
+name: Auto-Discover Douyin Xiaozhan Games
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC (11:00 Beijing Time)
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max new games to import in this run'
+        required: false
+        default: '10'
+      use_seed:
+        description: 'Also check curated seed repos'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Discover, smoke-test, screenshot, and upload to R2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || 'dougame-assets' }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL || 'https://assets.dougame.fun' }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          LLM_API_BASE: ${{ secrets.LLM_API_BASE }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+        run: |
+          FLAGS="--search --limit ${{ inputs.limit || '10' }}"
+          if [ "${{ inputs.use_seed }}" = "true" ]; then
+            FLAGS="--seed $FLAGS"
+          fi
+          npx tsx scripts/discover.ts $FLAGS
+
+      - name: Validate catalog
+        run: npm run validate
+
+      - name: Open Pull Request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(catalog): auto-discover new Douyin Xiaozhan games'
+          branch: 'auto/discover-games'
+          delete-branch: true
+          title: '🎮 自动搜集新发现的抖音小站开源游戏（待试玩审核）'
+          body: |
+            本 PR 由定时自动搜集工作流生成：
+            - 已过滤非游戏 Skill / 工具仓库，并跳过超大媒体文件
+            - 已挂载 `window.dy` 浏览器兼容垫片并通过 Playwright 无头冒烟验证与首屏截屏
+            - 静态游戏包已上传至 Cloudflare R2
+
+            👉 **审核步骤**：等待下方 Cloudflare Pages 生成 Preview 预览链接，点开试玩确认无白屏，必要时微调 `data/games/*.json` 中的分类或 `featured: true` 置顶推荐，确认后点击 **Merge** 即可自动上线 `dougame.fun`！
+          labels: auto-discovery

@@ -1,0 +1,70 @@
+name: Import Approved Community Submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  import-from-issue:
+    if: github.event.label.name == 'approved-import'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Parse Issue and Import Game
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || 'dougame-assets' }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL || 'https://assets.dougame.fun' }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          LLM_API_BASE: ${{ secrets.LLM_API_BASE }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: |
+          node -e '
+            const body = process.env.ISSUE_BODY || "";
+            const urlMatch = body.match(/https?:\/\/[^\s)>\]]+/);
+            if (!urlMatch) { console.error("No URL found in issue body"); process.exit(1); }
+            const catMatch = body.match(/\b(decompress|craft|puzzle|arcade|simulation|creative)\b/);
+            const { execFileSync } = require("child_process");
+            const args = ["tsx", "scripts/import-game.ts", urlMatch[0]];
+            if (catMatch) args.push("--category", catMatch[1]);
+            execFileSync("npx", args, { stdio: "inherit" });
+          '
+
+      - name: Validate catalog
+        run: npm run validate
+
+      - name: Create Review PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'feat(catalog): import game from community issue #${{ github.event.issue.number }}'
+          branch: 'import/issue-${{ github.event.issue.number }}'
+          delete-branch: true
+          title: '🎮 社区投稿导入：#${{ github.event.issue.number }} ${{ github.event.issue.title }}'
+          body: |
+            Closes #${{ github.event.issue.number }}
+
+            已自动完成 Playwright 冒烟校验、封面截屏与 R2 上传。请在 Cloudflare Pages Preview 链接试玩确认后 Merge！
+          labels: community-submission

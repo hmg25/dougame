@@ -1,0 +1,27 @@
+{
+  "slug": "wangqingyi98-lacquer-fan",
+  "title": "一水一漆扇",
+  "summary": "点漆入水、旋扇染色，每一把漂漆团扇都是独一无二的东方水墨纹理，共 36 关。",
+  "category": "craft",
+  "tags": [
+    "非遗漆扇",
+    "手艺",
+    "治愈"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/wangqingyi98-lacquer-fan/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/wangqingyi98-lacquer-fan.jpg",
+  "sourceRepo": "wangqingyi98/douyin-xiaozhan-internal",
+  "sourceUrl": "https://github.com/wangqingyi98/douyin-xiaozhan-internal/tree/main/internal/douyin-crafts/2026-12-29/lacquer-fan",
+  "sourceSubpath": "internal/douyin-crafts/2026-12-29/lacquer-fan",
+  "sourceCommit": "842f7e635701",
+  "author": "wangqingyi98",
+  "authorUrl": "https://github.com/wangqingyi98",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:28:23.403Z",
+  "updatedAt": "2026-12-30T01:37:53Z",
+  "bundleSizeKb": 653
+}

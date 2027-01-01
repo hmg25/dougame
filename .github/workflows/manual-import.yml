@@ -1,0 +1,97 @@
+name: Manual Import Game
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'GitHub 仓库链接 / 子目录链接 / 直链 ZIP URL'
+        required: true
+      subpath:
+        description: '仓库内子目录路径（可选，如 games/01-power-wash）'
+        required: false
+        default: ''
+      title:
+        description: '自定义中文游戏名（可选）'
+        required: false
+        default: ''
+      category:
+        description: '游戏分类（可选）'
+        type: choice
+        default: 'auto'
+        options:
+          - auto
+          - decompress
+          - craft
+          - puzzle
+          - arcade
+          - simulation
+          - creative
+      featured:
+        description: '设为首页编辑精选推荐'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  import-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Import game, smoke-test, and upload to R2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_BUCKET_NAME: ${{ vars.R2_BUCKET_NAME || 'dougame-assets' }}
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL || 'https://assets.dougame.fun' }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          LLM_API_BASE: ${{ secrets.LLM_API_BASE }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+        run: |
+          ARGS=("${{ inputs.target_url }}" "--force")
+          if [ -n "${{ inputs.subpath }}" ]; then
+            ARGS+=("--subpath" "${{ inputs.subpath }}")
+          fi
+          if [ -n "${{ inputs.title }}" ]; then
+            ARGS+=("--title" "${{ inputs.title }}")
+          fi
+          if [ "${{ inputs.category }}" != "auto" ]; then
+            ARGS+=("--category" "${{ inputs.category }}")
+          fi
+          if [ "${{ inputs.featured }}" = "true" ]; then
+            ARGS+=("--featured")
+          fi
+          npx tsx scripts/import-game.ts "${ARGS[@]}"
+
+      - name: Validate catalog
+        run: npm run validate
+
+      - name: Create Review PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'feat(catalog): manually import game'
+          branch: 'import/manual-${{ github.run_id }}'
+          delete-branch: true
+          title: '🎮 手动导入游戏：${{ inputs.title || inputs.target_url }}'
+          body: |
+            手动导入来源：`${{ inputs.target_url }}`
+            请在下方 Cloudflare Pages Preview 链接里直接试玩验证后 Merge 上线！
+          labels: manual-import

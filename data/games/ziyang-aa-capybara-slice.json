@@ -1,0 +1,28 @@
+{
+  "slug": "ziyang-aa-capybara-slice",
+  "title": "卡皮巴拉一刀切",
+  "summary": "佛系水豚主题 9:16 竖屏翻刀连切解压小游戏，手感清脆、一刀到底超爽快。",
+  "category": "decompress",
+  "tags": [
+    "解压",
+    "水豚",
+    "翻刀连切"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/ziyang-aa-capybara-slice/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/ziyang-aa-capybara-slice.jpg",
+  "sourceRepo": "ziyang-aa/capybara-slice",
+  "sourceUrl": "https://github.com/ziyang-aa/capybara-slice",
+  "sourceCommit": "deaee6e6d82a",
+  "author": "ziyang-aa",
+  "authorUrl": "https://github.com/ziyang-aa",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:38:54.166Z",
+  "updatedAt": "2026-12-26T11:34:24Z",
+  "bundleSizeKb": 277,
+  "featured": true,
+  "featuredOrder": 3,
+  "featuredNote": "佛系爽感解压"
+}

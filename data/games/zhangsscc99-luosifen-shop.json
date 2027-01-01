@@ -1,0 +1,29 @@
+{
+  "slug": "zhangsscc99-luosifen-shop",
+  "title": "螺蛳粉小店",
+  "summary": "按客人点单顺序煮粉、配料、加酸笋辣油，节奏明快的竖屏夜市小店经营体验。",
+  "category": "simulation",
+  "tags": [
+    "模拟经营",
+    "美食",
+    "一指可玩"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/zhangsscc99-luosifen-shop/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/zhangsscc99-luosifen-shop.jpg",
+  "sourceRepo": "zhangsscc99/luosifen-shop",
+  "sourceUrl": "https://github.com/zhangsscc99/luosifen-shop",
+  "sourceCommit": "3c1f7d1bb55a",
+  "author": "zhangsscc99",
+  "authorUrl": "https://github.com/zhangsscc99",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:37:19.333Z",
+  "updatedAt": "2026-12-13T17:30:47Z",
+  "bundleSizeKb": 387,
+  "featured": true,
+  "featuredOrder": 2,
+  "featuredNote": "超上头小店经营"
+}

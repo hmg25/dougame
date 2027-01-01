@@ -1,0 +1,50 @@
+[
+  {
+    "id": "decompress",
+    "name": "解压触感",
+    "shortName": "解压",
+    "description": "捏捏、冲洗、切水果、气泡、物理反馈，随时来一局释放压力",
+    "accent": "#0EA5E9",
+    "bgTint": "#E0F2FE"
+  },
+  {
+    "id": "craft",
+    "name": "手艺创作",
+    "shortName": "手艺",
+    "description": "烧青花瓷、漂漆扇、掐丝点蓝、扎染、咖啡拉花、拼豆手作体验",
+    "accent": "#D97706",
+    "bgTint": "#FEF3C7"
+  },
+  {
+    "id": "puzzle",
+    "name": "益智解谜",
+    "shortName": "益智",
+    "description": "分类排序、拆螺丝、解绳结、逻辑闯关，轻度烧脑停不下来",
+    "accent": "#7C3AED",
+    "bgTint": "#EDE9FE"
+  },
+  {
+    "id": "arcade",
+    "name": "反应街机",
+    "shortName": "街机",
+    "description": "一指时机判定、60 秒躲避、拍蚊子、快节奏高分挑战",
+    "accent": "#E11D48",
+    "bgTint": "#FFE4E6"
+  },
+  {
+    "id": "simulation",
+    "name": "模拟经营",
+    "shortName": "模拟",
+    "description": "螺蛳粉小店、美甲沙龙、蟹堡餐厅、赌石开玉等趣味小店体验",
+    "accent": "#059669",
+    "bgTint": "#D1FAE5"
+  },
+  {
+    "id": "creative",
+    "name": "创意互动",
+    "shortName": "创意",
+    "description": "趣味测试、互动贺卡、脑洞实验与新奇小站交互作品",
+    "accent": "#DB2777",
+    "bgTint": "#FCE7F3"
+  }
+]

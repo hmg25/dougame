@@ -1,0 +1,27 @@
+{
+  "slug": "zhangsscc99-krabby-patty-diner",
+  "title": "蟹黄堡餐厅",
+  "summary": "在海底汉堡店按配方煎肉饼、叠生菜芝士与秘制酱料，手速拉满服务每一位顾客。",
+  "category": "simulation",
+  "tags": [
+    "模拟经营",
+    "做汉堡",
+    "双场景小站"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/zhangsscc99-krabby-patty-diner/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/zhangsscc99-krabby-patty-diner.jpg",
+  "sourceRepo": "zhangsscc99/krabby-patty-diner",
+  "sourceUrl": "https://github.com/zhangsscc99/krabby-patty-diner/tree/main/web",
+  "sourceSubpath": "web",
+  "sourceCommit": "a37b5e2c64c9",
+  "author": "zhangsscc99",
+  "authorUrl": "https://github.com/zhangsscc99",
+  "license": "Unspecified",
+  "stars": 0,
+  "featured": false,
+  "addedAt": "2027-01-01T15:42:10.085Z",
+  "updatedAt": "2026-12-16T04:50:34Z",
+  "bundleSizeKb": 192
+}

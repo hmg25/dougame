@@ -1,0 +1,347 @@
+---
+import type { CategoryInfo, GameEntry } from '../types/game';
+import GameCard from './GameCard.astro';
+
+interface Props {
+  games: GameEntry[];
+  categories: CategoryInfo[];
+  counts: Record<string, number>;
+}
+
+const { games, categories, counts } = Astro.props;
+---
+
+<section id="catalog" class="mx-auto max-w-7xl px-4 pt-6 pb-8 sm:px-6 lg:px-8">
+  <!-- Filter & Search Bar -->
+  <div class="sticky top-[61px] z-30 -mx-4 border-y border-[var(--surface-border)] px-4 py-3 glass-bar sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
+    <div class="flex flex-col gap-3">
+      <!-- Category Pills -->
+      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5" role="tablist" aria-label="游戏分类">
+        <button
+          type="button"
+          data-cat="all"
+          class="cat-pill active shrink-0 cursor-pointer rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition dark:bg-white dark:text-slate-950"
+        >
+          全部 <span class="ml-1 opacity-70">{counts.all || 0}</span>
+        </button>
+
+        {categories.map((cat) => (
+          <button
+            type="button"
+            data-cat={cat.id}
+            class="cat-pill shrink-0 cursor-pointer rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+          >
+            {cat.name} <span class="ml-1 opacity-60">{counts[cat.id] || 0}</span>
+          </button>
+        ))}
+
+        <button
+          type="button"
+          data-cat="__favorites__"
+          class="cat-pill shrink-0 cursor-pointer rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+        >
+          ♥ 我的收藏
+        </button>
+
+        <button
+          type="button"
+          data-cat="__recent__"
+          class="cat-pill shrink-0 cursor-pointer rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+        >
+          最近玩过
+        </button>
+      </div>
+
+      <!-- Secondary controls: Search + Orientation + Sort -->
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="relative flex-1 sm:max-w-sm">
+          <svg
+            class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-tertiary)]"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+          </svg>
+          <input
+            id="catalog-search"
+            type="search"
+            placeholder="搜索游戏名、玩法、标签或作者..."
+            class="w-full rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] py-2 pr-4 pl-10 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-sky-500 focus:outline-none sm:text-sm"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] p-0.5 text-xs">
+            <button
+              type="button"
+              data-ori="all"
+              class="ori-btn active cursor-pointer rounded-lg bg-[var(--surface-muted)] px-2.5 py-1 font-semibold text-[var(--text-primary)] transition"
+            >
+              全部屏幕
+            </button>
+            <button
+              type="button"
+              data-ori="portrait"
+              class="ori-btn cursor-pointer rounded-lg px-2.5 py-1 font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              竖屏
+            </button>
+            <button
+              type="button"
+              data-ori="landscape"
+              class="ori-btn cursor-pointer rounded-lg px-2.5 py-1 font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              横屏
+            </button>
+          </div>
+
+          <select
+            id="catalog-sort"
+            aria-label="排序方式"
+            class="cursor-pointer rounded-xl border border-[var(--surface-border)] bg-[var(--surface-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] focus:border-sky-500 focus:outline-none"
+          >
+            <option value="featured">排序：精选推荐</option>
+            <option value="hot">排序：最热游玩</option>
+            <option value="likes">排序：最多点赞</option>
+            <option value="newest">排序：最新收录</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Summary -->
+  <div class="mt-5 mb-4 flex items-center justify-between text-xs text-[var(--text-secondary)]">
+    <p>
+      共展示 <strong id="catalog-visible-count" class="tabular-nums text-[var(--text-primary)]">{games.length}</strong> 款可即点即玩的开源游戏
+    </p>
+    <span class="hidden sm:inline text-[var(--text-tertiary)]">每日自动从 GitHub 发现并校验新作品</span>
+  </div>
+
+  <!-- Game Grid -->
+  <div id="catalog-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    {games.map((game) => <GameCard game={game} />)}
+  </div>
+
+  <!-- Empty State -->
+  <div
+    id="catalog-empty"
+    class="hidden rounded-3xl border border-dashed border-[var(--surface-border)] bg-[var(--surface-card)] px-6 py-16 text-center"
+  >
+    <p class="text-base font-semibold text-[var(--text-primary)]">没有找到符合条件的游戏</p>
+    <p class="mt-1.5 text-xs text-[var(--text-secondary)]">
+      试试切换分类、清空搜索词，或者把你喜欢的开源抖音小站游戏投稿给我们。
+    </p>
+    <button
+      type="button"
+      id="catalog-reset"
+      class="mt-4 cursor-pointer rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950"
+    >
+      重置全部筛选
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    const grid = document.getElementById('catalog-grid');
+    const emptyEl = document.getElementById('catalog-empty');
+    const countEl = document.getElementById('catalog-visible-count');
+    const searchEl = document.getElementById('catalog-search');
+    const sortEl = document.getElementById('catalog-sort');
+    const resetBtn = document.getElementById('catalog-reset');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.game-card'));
+    const catButtons = Array.from(document.querySelectorAll('.cat-pill'));
+    const oriButtons = Array.from(document.querySelectorAll('.ori-btn'));
+
+    let activeCat = 'all';
+    let activeOri = 'all';
+    let query = '';
+    let sortBy = 'featured';
+    let statsMap = {};
+
+    function formatCount(n) {
+      const v = Math.max(0, Math.floor(n || 0));
+      if (v >= 10000) return (v / 10000).toFixed(1) + 'w';
+      if (v >= 1000) return (v / 1000).toFixed(1) + 'k';
+      return String(v);
+    }
+
+    function readJsonArray(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function applyFilterAndSort() {
+      const favs = new Set(readJsonArray('dougame:favorites'));
+      const recentList = readJsonArray('dougame:recent');
+      const recentSet = new Set(recentList);
+      const q = query.trim().toLowerCase();
+
+      const visible = [];
+      for (const card of cards) {
+        const slug = card.dataset.slug || '';
+        const cat = card.dataset.category || '';
+        const ori = card.dataset.orientation || '';
+        const haystack = card.dataset.search || '';
+
+        let matchCat = true;
+        if (activeCat === '__favorites__') matchCat = favs.has(slug);
+        else if (activeCat === '__recent__') matchCat = recentSet.has(slug);
+        else if (activeCat !== 'all') matchCat = cat === activeCat;
+
+        const matchOri = activeOri === 'all' || ori === activeOri;
+        const matchQuery = !q || haystack.includes(q);
+
+        if (matchCat && matchOri && matchQuery) {
+          card.classList.remove('hidden');
+          visible.push(card);
+        } else {
+          card.classList.add('hidden');
+        }
+      }
+
+      visible.sort((a, b) => {
+        const slugA = a.dataset.slug || '';
+        const slugB = b.dataset.slug || '';
+
+        if (activeCat === '__recent__') {
+          return recentList.indexOf(slugA) - recentList.indexOf(slugB);
+        }
+
+        const stA = statsMap[slugA] || { plays: 0, likes: 0 };
+        const stB = statsMap[slugB] || { plays: 0, likes: 0 };
+
+        if (sortBy === 'hot') {
+          if (stB.plays !== stA.plays) return stB.plays - stA.plays;
+          return (Number(b.dataset.stars) || 0) - (Number(a.dataset.stars) || 0);
+        }
+        if (sortBy === 'likes') {
+          if (stB.likes !== stA.likes) return stB.likes - stA.likes;
+          return stB.plays - stA.plays;
+        }
+        if (sortBy === 'newest') {
+          return (b.dataset.added || '').localeCompare(a.dataset.added || '');
+        }
+        // featured default
+        const featA = Number(a.dataset.featured) || 0;
+        const featB = Number(b.dataset.featured) || 0;
+        if (featA !== featB) return featB - featA;
+        if (featA && featB) {
+          const ordA = Number(a.dataset.featuredOrder) || 999;
+          const ordB = Number(b.dataset.featuredOrder) || 999;
+          if (ordA !== ordB) return ordA - ordB;
+        }
+        if (stB.plays !== stA.plays) return stB.plays - stA.plays;
+        return (b.dataset.added || '').localeCompare(a.dataset.added || '');
+      });
+
+      const frag = document.createDocumentFragment();
+      for (const card of visible) frag.appendChild(card);
+      grid.appendChild(frag);
+
+      if (countEl) countEl.textContent = String(visible.length);
+      if (emptyEl) emptyEl.classList.toggle('hidden', visible.length > 0);
+    }
+
+    function updateCatStyles() {
+      for (const btn of catButtons) {
+        const isActive = btn.dataset.cat === activeCat;
+        btn.classList.toggle('bg-slate-900', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('dark:bg-white', isActive);
+        btn.classList.toggle('dark:text-slate-950', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-[var(--surface-border)]', !isActive);
+        btn.classList.toggle('bg-[var(--surface-card)]', !isActive);
+        btn.classList.toggle('text-[var(--text-secondary)]', !isActive);
+      }
+    }
+
+    function updateOriStyles() {
+      for (const btn of oriButtons) {
+        const isActive = btn.dataset.ori === activeOri;
+        btn.classList.toggle('bg-[var(--surface-muted)]', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('text-[var(--text-primary)]', isActive);
+        btn.classList.toggle('text-[var(--text-secondary)]', !isActive);
+      }
+    }
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'all';
+        updateCatStyles();
+        applyFilterAndSort();
+      });
+    });
+
+    oriButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeOri = btn.dataset.ori || 'all';
+        updateOriStyles();
+        applyFilterAndSort();
+      });
+    });
+
+    if (searchEl) {
+      searchEl.addEventListener('input', (e) => {
+        query = e.target.value || '';
+        applyFilterAndSort();
+      });
+    }
+
+    if (sortEl) {
+      sortEl.addEventListener('change', (e) => {
+        sortBy = e.target.value || 'featured';
+        applyFilterAndSort();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        activeCat = 'all';
+        activeOri = 'all';
+        query = '';
+        sortBy = 'featured';
+        if (searchEl) searchEl.value = '';
+        if (sortEl) sortEl.value = 'featured';
+        updateCatStyles();
+        updateOriStyles();
+        applyFilterAndSort();
+      });
+    }
+
+    // Hydrate live stats from Cloudflare D1 API
+    fetch('/api/stats')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.stats) return;
+        statsMap = data.stats;
+        for (const card of cards) {
+          const slug = card.dataset.slug || '';
+          const st = statsMap[slug];
+          if (!st) continue;
+          const pEl = card.querySelector('.stat-plays');
+          const lEl = card.querySelector('.stat-likes');
+          if (pEl) pEl.textContent = formatCount(st.plays);
+          if (lEl) lEl.textContent = formatCount(st.likes);
+        }
+        if (sortBy === 'hot' || sortBy === 'likes') {
+          applyFilterAndSort();
+        }
+      })
+      .catch(() => {});
+  })();
+</script>

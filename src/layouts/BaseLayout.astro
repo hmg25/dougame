@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  hideFooter?: boolean;
+  compactHeader?: boolean;
+}
+
+const {
+  title = 'DouGame · 抖音小站开源互动游戏馆',
+  description = '汇聚 GitHub 开源的抖音小站精品 H5 互动小游戏，解压触感、手艺创作、益智解谜、反应街机，打开浏览器即刻开玩。',
+  ogImage = 'https://dougame.fun/favicon.svg',
+  hideFooter = false,
+  compactHeader = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('dougame:theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col selection:bg-sky-200/70 selection:text-slate-900 dark:selection:bg-sky-500/30 dark:selection:text-white">
+    <Header compact={compactHeader} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    {!hideFooter && <Footer />}
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "slug": "ziyang-aa-soul-polygraph",
+  "title": "心跳测谎仪",
+  "summary": "复古工业拟物风毫秒级行为测谎互动作品，四盘灵魂拷问后自动打印专属实录小票。",
+  "category": "creative",
+  "tags": [
+    "创意互动",
+    "测谎",
+    "拟物风"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/ziyang-aa-soul-polygraph/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/ziyang-aa-soul-polygraph.jpg",
+  "sourceRepo": "ziyang-aa/soul-polygraph",
+  "sourceUrl": "https://github.com/ziyang-aa/soul-polygraph",
+  "sourceCommit": "ad85473277c6",
+  "author": "ziyang-aa",
+  "authorUrl": "https://github.com/ziyang-aa",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:39:08.860Z",
+  "updatedAt": "2026-12-26T13:11:44Z",
+  "bundleSizeKb": 241,
+  "featured": true,
+  "featuredOrder": 4,
+  "featuredNote": "高颜值创意互动"
+}

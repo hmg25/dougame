@@ -1,0 +1,26 @@
+{
+  "slug": "renjw418-02-perfect-pour",
+  "title": "刚好倒满",
+  "summary": "按住倒水、松手即停，在溢出前刹住车！越接近目标液面得分越高的极简挑战。",
+  "category": "decompress",
+  "tags": [
+    "倒水",
+    "解压",
+    "手机版4399"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/renjw418-02-perfect-pour/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/renjw418-02-perfect-pour.jpg",
+  "sourceRepo": "RenJW418/pocket-4399-douyin",
+  "sourceUrl": "https://github.com/RenJW418/pocket-4399-douyin/tree/main/games/02-perfect-pour",
+  "sourceSubpath": "games/02-perfect-pour",
+  "sourceCommit": "e868a61a3943",
+  "author": "RenJW418",
+  "authorUrl": "https://github.com/RenJW418",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:32:44.063Z",
+  "updatedAt": "2026-12-30T09:40:39Z",
+  "bundleSizeKb": 45
+}

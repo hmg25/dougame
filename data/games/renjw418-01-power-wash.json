@@ -1,0 +1,29 @@
+{
+  "slug": "renjw418-01-power-wash",
+  "title": "高压水枪洗一切",
+  "summary": "手握高压水枪把布满污渍的物品一点点冲刷干净，极度舒适的强迫症解压体验。",
+  "category": "decompress",
+  "tags": [
+    "解压",
+    "强迫症福音",
+    "手机版4399"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/renjw418-01-power-wash/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/renjw418-01-power-wash.jpg",
+  "sourceRepo": "RenJW418/pocket-4399-douyin",
+  "sourceUrl": "https://github.com/RenJW418/pocket-4399-douyin/tree/main/games/01-power-wash",
+  "sourceSubpath": "games/01-power-wash",
+  "sourceCommit": "e868a61a3943",
+  "author": "RenJW418",
+  "authorUrl": "https://github.com/RenJW418",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:32:10.958Z",
+  "updatedAt": "2026-12-30T09:40:39Z",
+  "bundleSizeKb": 53,
+  "featured": true,
+  "featuredOrder": 5,
+  "featuredNote": "强迫症极度舒适"
+}

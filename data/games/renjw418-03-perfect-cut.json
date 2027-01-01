@@ -1,0 +1,26 @@
+{
+  "slug": "renjw418-03-perfect-cut",
+  "title": "一刀精准 50.0%",
+  "summary": "凭眼力一刀把各种形状切成刚好 50.0% 对半，测测你是不是天生的几何裁切大师。",
+  "category": "puzzle",
+  "tags": [
+    "几何切割",
+    "益智",
+    "手机版4399"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/renjw418-03-perfect-cut/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/renjw418-03-perfect-cut.jpg",
+  "sourceRepo": "RenJW418/pocket-4399-douyin",
+  "sourceUrl": "https://github.com/RenJW418/pocket-4399-douyin/tree/main/games/03-perfect-cut",
+  "sourceSubpath": "games/03-perfect-cut",
+  "sourceCommit": "e868a61a3943",
+  "author": "RenJW418",
+  "authorUrl": "https://github.com/RenJW418",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:32:53.158Z",
+  "updatedAt": "2026-12-30T09:40:39Z",
+  "bundleSizeKb": 46
+}

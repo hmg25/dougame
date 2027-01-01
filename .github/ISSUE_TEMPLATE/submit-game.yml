@@ -1,0 +1,43 @@
+name: 🎮 投稿开源游戏 / Submit Open-Source Game
+description: 提交你的 GitHub 抖音小站或 H5 互动小游戏到 dougame.fun 聚合馆
+title: "[投稿] "
+labels: ["game-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享你的开源抖音小站或 H5 互动小游戏！
+        提交后站长只需给本 Issue 打上 `approved-import` 标签，自动化流程就会完成 Playwright 试跑校验、封面截屏并生成审核 PR。
+  - type: input
+    id: repo_url
+    attributes:
+      label: GitHub 仓库或子目录链接
+      description: 支持仓库根目录链接、子目录链接（/tree/main/...）或直链 ZIP
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: game_title
+    attributes:
+      label: 游戏名称（可选）
+      description: 留空将自动从页面标题 / README 提取
+      placeholder: 例如：一窑青花
+  - type: dropdown
+    id: category
+    attributes:
+      label: 推荐分类
+      options:
+        - 自动判断 (auto)
+        - decompress (解压触感)
+        - craft (手艺创作)
+        - puzzle (益智解谜)
+        - arcade (反应街机)
+        - simulation (模拟经营)
+        - creative (创意互动)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 玩法简介或补充说明（可选）
+      placeholder: 简单介绍核心玩法、操作方式或需要注意的资源路径

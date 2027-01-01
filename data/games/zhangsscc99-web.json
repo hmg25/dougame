@@ -1,0 +1,26 @@
+{
+  "slug": "zhangsscc99-web",
+  "title": "解线 Untangle",
+  "summary": "把纠缠在一起的彩色毛线团逐根理顺解结，干净舒爽的轻度益智解谜游戏。",
+  "category": "puzzle",
+  "tags": [
+    "解绳结",
+    "益智",
+    "强迫症福音"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/zhangsscc99-web/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/zhangsscc99-web.jpg",
+  "sourceRepo": "zhangsscc99/untangle",
+  "sourceUrl": "https://github.com/zhangsscc99/untangle/tree/main/web",
+  "sourceSubpath": "web",
+  "sourceCommit": "879235db6e88",
+  "author": "zhangsscc99",
+  "authorUrl": "https://github.com/zhangsscc99",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:38:38.457Z",
+  "updatedAt": "2026-12-17T08:04:28Z",
+  "bundleSizeKb": 419
+}

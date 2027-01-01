@@ -1,0 +1,38 @@
+name: 🛡️ 作者版权更新 / 下架申请
+description: 如你是游戏原作者，希望更新署名信息、协议或下架作品，请在此提交
+title: "[下架/更新申请] "
+labels: ["takedown-or-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        DouGame 尊重每一位开源创作者的权利。请填写以下信息，我们核实后将第一时间处理并回复。
+  - type: input
+    id: game_slug
+    attributes:
+      label: 站内游戏链接或名称
+      placeholder: https://dougame.fun/game/xxx
+    validations:
+      required: true
+  - type: input
+    id: source_repo
+    attributes:
+      label: 原 GitHub 仓库地址
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: 希望处理方式
+      options:
+        - 立即下架该游戏并移除 R2 托管资源
+        - 更新作者署名 / 开源协议 / 仓库链接
+        - 同步最新代码版本
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 补充说明
+      placeholder: 请说明需要修改或下架的具体信息

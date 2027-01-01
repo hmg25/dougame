@@ -1,0 +1,26 @@
+{
+  "slug": "renjw418-06-60s-survivor",
+  "title": "60 秒浓缩割草",
+  "summary": "单手走位自动开火，在 60 秒内疯狂升级技能、清屏割草的爽快肉鸽生存短游戏。",
+  "category": "arcade",
+  "tags": [
+    "割草",
+    "肉鸽",
+    "60秒一局"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/renjw418-06-60s-survivor/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/renjw418-06-60s-survivor.jpg",
+  "sourceRepo": "RenJW418/pocket-4399-douyin",
+  "sourceUrl": "https://github.com/RenJW418/pocket-4399-douyin/tree/main/games/06-60s-survivor",
+  "sourceSubpath": "games/06-60s-survivor",
+  "sourceCommit": "e868a61a3943",
+  "author": "RenJW418",
+  "authorUrl": "https://github.com/RenJW418",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:34:03.617Z",
+  "updatedAt": "2026-12-30T09:40:39Z",
+  "bundleSizeKb": 50
+}

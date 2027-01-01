@@ -1,0 +1,31 @@
+{
+  "slug": "wangqingyi98-blue-kiln",
+  "title": "一窑青花",
+  "summary": "非遗烧瓷手艺体验馆：拉坯、绘青花、入窑控温烧制，36 关感受指尖陶瓷器成型的治愈瞬间。",
+  "category": "craft",
+  "tags": [
+    "手艺",
+    "青花瓷",
+    "治愈",
+    "36关"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/wangqingyi98-blue-kiln/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/wangqingyi98-blue-kiln.jpg",
+  "sourceRepo": "wangqingyi98/douyin-xiaozhan-internal",
+  "sourceUrl": "https://github.com/wangqingyi98/douyin-xiaozhan-internal/tree/main/internal/douyin-crafts/2026-12-29/blue-kiln",
+  "sourceSubpath": "internal/douyin-crafts/2026-12-29/blue-kiln",
+  "sourceCommit": "842f7e635701",
+  "author": "wangqingyi98",
+  "authorUrl": "https://github.com/wangqingyi98",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:27:55.544Z",
+  "updatedAt": "2026-12-30T01:37:53Z",
+  "bundleSizeKb": 1483,
+  "featured": true,
+  "featuredOrder": 1,
+  "featuredNote": "非遗手作人气榜首"
+}

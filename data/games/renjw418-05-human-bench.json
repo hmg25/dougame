@@ -1,0 +1,26 @@
+{
+  "slug": "renjw418-05-human-bench",
+  "title": "人类机能 5 连测",
+  "summary": "一局连测反应速度、瞬时记忆与节奏判断五项人类基础机能，看看你能拿到什么评级。",
+  "category": "creative",
+  "tags": [
+    "机能测试",
+    "反应力",
+    "手机版4399"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/renjw418-05-human-bench/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/renjw418-05-human-bench.jpg",
+  "sourceRepo": "RenJW418/pocket-4399-douyin",
+  "sourceUrl": "https://github.com/RenJW418/pocket-4399-douyin/tree/main/games/05-human-bench",
+  "sourceSubpath": "games/05-human-bench",
+  "sourceCommit": "e868a61a3943",
+  "author": "RenJW418",
+  "authorUrl": "https://github.com/RenJW418",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:33:40.836Z",
+  "updatedAt": "2026-12-30T09:40:39Z",
+  "bundleSizeKb": 48
+}

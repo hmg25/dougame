@@ -1,0 +1,9 @@
+name = "dougame"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dougame-db"
+database_id = "dd3fb1f9-aa2b-495c-a13c-009974a249d6"
+migrations_dir = "migrations"

@@ -1,0 +1,554 @@
+---
+import QRCode from 'qrcode';
+import type { GameEntry } from '../types/game';
+import { CATEGORY_MAP } from '../lib/catalog';
+import { formatDateShort, formatLicense, formatOrientation } from '../lib/format';
+
+interface Props {
+  game: GameEntry;
+}
+
+const { game } = Astro.props;
+const cat = CATEGORY_MAP[game.category];
+const pageUrl = `https://dougame.fun/game/${game.slug}`;
+const qrDataUrl = await QRCode.toDataURL(pageUrl, {
+  width: 148,
+  margin: 1,
+  color: { dark: '#0f172a', light: '#ffffff' },
+});
+const isPortrait = game.orientation !== 'landscape';
+const takedownTitle = '[下架/更新申请] ' + game.title + ' (' + game.slug + ')';
+const takedownUrl =
+  'https://github.com/hmg25/dougame/issues/new?template=takedown-request.yml&title=' +
+  encodeURIComponent(takedownTitle);
+const iframeSrc = `${game.playUrl}${game.playUrl.includes('?') ? '&' : '?'}game=${encodeURIComponent(game.slug)}`;
+---
+
+<section class="mx-auto max-w-7xl px-3 pt-3 pb-8 sm:px-6 sm:pt-6 lg:px-8">
+  <!-- Breadcrumb & Mobile Quick Header -->
+  <div class="mb-3 flex items-center justify-between gap-3">
+    <a
+      href="/"
+      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs transition hover:bg-[var(--surface-muted)]"
+    >
+      <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12.5 5L7.5 10l5 5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>返回游戏馆</span>
+    </a>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="btn-favorite"
+        data-slug={game.slug}
+        class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+      >
+        <span id="favorite-icon">☆</span>
+        <span id="favorite-text">收藏</span>
+      </button>
+      <button
+        type="button"
+        id="btn-like"
+        data-slug={game.slug}
+        class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--surface-border)] bg-[var(--surface-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400"
+      >
+        <span id="like-heart">♡</span>
+        <span id="like-count" class="tabular-nums">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Stage + Info Layout -->
+  <div
+    class:list={[
+      'grid gap-6',
+      isPortrait ? 'lg:grid-cols-12 lg:items-start' : 'grid-cols-1',
+    ]}
+  >
+    <!-- Game Stage Frame -->
+    <div class:list={[isPortrait ? 'lg:col-span-7 xl:col-span-7' : 'w-full']}>
+      <div class="flex flex-col items-center rounded-3xl border border-[var(--surface-border)] bg-[var(--surface-card)] p-2.5 shadow-sm sm:p-5">
+        <!-- Stage Top Control Strip -->
+        <div class="mb-3 flex w-full flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span class="text-xs font-semibold text-[var(--text-primary)]">{game.title}</span>
+            <span class="rounded-md bg-[var(--surface-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-secondary)]">
+              {formatOrientation(game.orientation)}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            {game.isDouyinXiaozhan && (
+              <div
+                id="scene-switcher"
+                class="inline-flex rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] p-0.5 text-[11px]"
+                title="切换抖音小站推荐流(Feed)与完整详情页模式"
+              >
+                <button
+                  type="button"
+                  data-scene="feed"
+                  class="scene-btn active cursor-pointer rounded-md bg-[var(--surface-card)] px-2 py-1 font-semibold text-[var(--text-primary)] shadow-2xs"
+                >
+                  推荐流
+                </button>
+                <button
+                  type="button"
+                  data-scene="detail"
+                  class="scene-btn cursor-pointer rounded-md px-2 py-1 font-medium text-[var(--text-secondary)]"
+                >
+                  完整版
+                </button>
+              </div>
+            )}
+
+            <button
+              type="button"
+              id="btn-mute"
+              title="静音/取消静音"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              <svg id="icon-sound-on" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+                <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke-linecap="round" />
+              </svg>
+              <svg id="icon-sound-off" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" stroke-linejoin="round" />
+                <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="btn-restart"
+              title="重新开始"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="btn-fullscreen"
+              title="全屏游玩"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface-bg)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Iframe Viewport Container -->
+        <div
+          id="game-stage-container"
+          class:list={[
+            'relative overflow-hidden bg-slate-950 shadow-xl ring-1 ring-black/10 dark:ring-white/10',
+            isPortrait
+              ? 'h-[calc(100dvh-190px)] min-h-[540px] max-h-[820px] w-full max-w-[430px] rounded-[28px]'
+              : 'aspect-video w-full max-w-[1040px] rounded-2xl',
+          ]}
+        >
+          <!-- Loading Shimmer -->
+          <div
+            id="stage-loading"
+            class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-slate-950 text-white transition-opacity duration-300"
+          >
+            <img
+              src={game.coverUrl}
+              alt=""
+              class="absolute inset-0 h-full w-full object-cover opacity-25 blur-md"
+            />
+            <div class="relative z-10 flex flex-col items-center gap-2.5">
+              <div class="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-white"></div>
+              <span class="text-xs font-medium text-white/90">正在加载 {game.title}...</span>
+            </div>
+          </div>
+
+          <iframe
+            id="game-iframe"
+            src={iframeSrc}
+            title={game.title}
+            allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+            sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups"
+            class="h-full w-full border-0 bg-slate-950"
+          ></iframe>
+
+          <!-- Platform Detail Entry CTA (for Douyin Xiaozhan games without custom feed button) -->
+          {game.isDouyinXiaozhan && game.customDetailEntryButton === false && (
+            <button
+              type="button"
+              id="btn-enter-detail-overlay"
+              class="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 cursor-pointer rounded-full bg-white/95 px-5 py-2.5 text-xs font-bold text-slate-950 shadow-lg backdrop-blur-md transition hover:scale-105"
+            >
+              进入完整玩法 →
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Side / Bottom Metadata & Attribution Panel -->
+    <div class:list={[isPortrait ? 'lg:col-span-5 xl:col-span-5' : 'grid gap-5 md:grid-cols-12']}>
+      <div
+        class:list={[
+          'rounded-3xl border border-[var(--surface-border)] bg-[var(--surface-card)] p-5 shadow-xs sm:p-6',
+          !isPortrait && 'md:col-span-8',
+        ]}
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="rounded-full px-3 py-1 text-xs font-semibold"
+            style={`background-color: ${cat?.bgTint || '#f1f5f9'}; color: ${cat?.accent || '#111827'};`}
+          >
+            {cat?.name || game.category}
+          </span>
+          <span class="rounded-full bg-[var(--surface-muted)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
+            {formatOrientation(game.orientation)}
+          </span>
+          {game.isDouyinXiaozhan && (
+            <span class="rounded-full bg-sky-500/10 px-2.5 py-1 text-xs font-semibold text-sky-600 dark:bg-sky-400/15 dark:text-sky-300">
+              抖音小站双场景已适配
+            </span>
+          )}
+        </div>
+
+        <h1 class="mt-3 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+          {game.title}
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          {game.summary}
+        </p>
+
+        {game.tags && game.tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {game.tags.map((tag) => (
+              <span class="rounded-full bg-[var(--surface-muted)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <!-- Live Stats Strip -->
+        <div class="mt-5 grid grid-cols-3 gap-2.5 rounded-2xl bg-[var(--surface-bg)] p-3.5 text-center">
+          <div>
+            <div id="stat-plays-big" class="text-lg font-bold tabular-nums text-[var(--text-primary)]">0</div>
+            <div class="text-[11px] text-[var(--text-tertiary)]">站内试玩</div>
+          </div>
+          <div>
+            <div id="stat-likes-big" class="text-lg font-bold tabular-nums text-[var(--text-primary)]">0</div>
+            <div class="text-[11px] text-[var(--text-tertiary)]">玩家点赞</div>
+          </div>
+          <div>
+            <div class="text-lg font-bold tabular-nums text-[var(--text-primary)]">{game.stars || 0}</div>
+            <div class="text-[11px] text-[var(--text-tertiary)]">GitHub Star</div>
+          </div>
+        </div>
+
+        <!-- Open-source Attribution Card -->
+        <div class="mt-5 space-y-2.5 rounded-2xl border border-[var(--surface-border)] p-4 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[var(--text-tertiary)]">开源作者</span>
+            <a
+              href={game.authorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-[var(--text-primary)] underline decoration-[var(--surface-border)] underline-offset-4 hover:text-sky-600 dark:hover:text-sky-400"
+            >
+              @{game.author}
+            </a>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[var(--text-tertiary)]">源码仓库</span>
+            <a
+              href={game.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="truncate font-medium text-sky-600 hover:underline dark:text-sky-400"
+            >
+              {game.sourceRepo}{game.sourceSubpath ? `/${game.sourceSubpath}` : ''}
+            </a>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[var(--text-tertiary)]">开源协议</span>
+            <span class="font-medium text-[var(--text-secondary)]">{formatLicense(game.license)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[var(--text-tertiary)]">收录日期</span>
+            <span class="tabular-nums text-[var(--text-secondary)]">{formatDateShort(game.addedAt)}</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <a
+            href={game.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950"
+          >
+            <span>查看 GitHub 源码</span>
+            <span>↗</span>
+          </a>
+          <a
+            href={takedownUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--text-tertiary)] underline-offset-4 hover:text-[var(--text-primary)] hover:underline"
+          >
+            作者更新 / 申请下架
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile QR Card (Desktop helpful) -->
+      <div
+        class:list={[
+          'mt-5 hidden items-center gap-4 rounded-3xl border border-[var(--surface-border)] bg-[var(--surface-card)] p-5 shadow-xs sm:flex',
+          !isPortrait && 'mt-0 md:col-span-4 md:flex-col md:justify-center md:text-center',
+        ]}
+      >
+        <img
+          src={qrDataUrl}
+          alt="手机扫码直接试玩"
+          width="112"
+          height="112"
+          class="h-28 w-28 shrink-0 rounded-2xl border border-slate-200 bg-white p-1.5"
+        />
+        <div>
+          <h3 class="text-sm font-bold text-[var(--text-primary)]">手机扫码接着玩</h3>
+          <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+            抖音小站作品专为触屏单手体验打造，用手机浏览器扫码可获得更丝滑的全屏手感。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ slug: game.slug, iframeSrc }}>
+  (function () {
+    const iframe = document.getElementById('game-iframe');
+    const loadingEl = document.getElementById('stage-loading');
+    const stageContainer = document.getElementById('game-stage-container');
+    const btnRestart = document.getElementById('btn-restart');
+    const btnMute = document.getElementById('btn-mute');
+    const iconSoundOn = document.getElementById('icon-sound-on');
+    const iconSoundOff = document.getElementById('icon-sound-off');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const btnLike = document.getElementById('btn-like');
+    const likeHeart = document.getElementById('like-heart');
+    const likeCount = document.getElementById('like-count');
+    const playsBig = document.getElementById('stat-plays-big');
+    const likesBig = document.getElementById('stat-likes-big');
+    const btnFav = document.getElementById('btn-favorite');
+    const favIcon = document.getElementById('favorite-icon');
+    const favText = document.getElementById('favorite-text');
+    const sceneBtns = Array.from(document.querySelectorAll('.scene-btn'));
+    const detailOverlayBtn = document.getElementById('btn-enter-detail-overlay');
+
+    let isMuted = false;
+    let currentScene = 'feed';
+
+    function hideLoading() {
+      if (!loadingEl) return;
+      loadingEl.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => loadingEl.classList.add('hidden'), 300);
+    }
+
+    if (iframe) {
+      iframe.addEventListener('load', () => {
+        setTimeout(hideLoading, 180);
+      });
+      setTimeout(hideLoading, 3500);
+    }
+
+    function setSceneUI(scene) {
+      currentScene = scene;
+      sceneBtns.forEach((btn) => {
+        const active = btn.dataset.scene === scene;
+        btn.classList.toggle('bg-[var(--surface-card)]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-[var(--text-primary)]', active);
+        btn.classList.toggle('shadow-2xs', active);
+        btn.classList.toggle('text-[var(--text-secondary)]', !active);
+      });
+      if (detailOverlayBtn) {
+        detailOverlayBtn.classList.toggle('hidden', scene === 'detail');
+      }
+    }
+
+    function sendToGame(msg) {
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(msg, '*');
+      }
+    }
+
+    sceneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.scene;
+        if (target === 'feed' || target === 'detail') {
+          setSceneUI(target);
+          sendToGame({ type: 'dougame:setScene', scene: target });
+        }
+      });
+    });
+
+    if (detailOverlayBtn) {
+      detailOverlayBtn.addEventListener('click', () => {
+        setSceneUI('detail');
+        sendToGame({ type: 'dougame:setScene', scene: 'detail' });
+      });
+    }
+
+    window.addEventListener('message', (ev) => {
+      const msg = ev && ev.data;
+      if (!msg || msg.source !== 'dougame-shim') return;
+      if (msg.type === 'dougame:ready' || msg.type === 'dougame:loaded') {
+        hideLoading();
+      }
+      if (msg.type === 'dougame:scene' && (msg.scene === 'feed' || msg.scene === 'detail')) {
+        setSceneUI(msg.scene);
+      }
+      if (msg.type === 'dougame:btnVisibility' && detailOverlayBtn) {
+        detailOverlayBtn.classList.toggle('hidden', !msg.show || currentScene === 'detail');
+      }
+    });
+
+    if (btnRestart && iframe) {
+      btnRestart.addEventListener('click', () => {
+        if (loadingEl) {
+          loadingEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        }
+        setSceneUI('feed');
+        iframe.src = iframeSrc + '&t=' + Date.now();
+      });
+    }
+
+    if (btnMute) {
+      btnMute.addEventListener('click', () => {
+        isMuted = !isMuted;
+        if (iconSoundOn) iconSoundOn.classList.toggle('hidden', isMuted);
+        if (iconSoundOff) iconSoundOff.classList.toggle('hidden', !isMuted);
+        sendToGame({ type: 'dougame:setMuted', muted: isMuted });
+      });
+    }
+
+    if (btnFullscreen && stageContainer) {
+      btnFullscreen.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (stageContainer.requestFullscreen) {
+          stageContainer.requestFullscreen().catch(() => {});
+        }
+      });
+    }
+
+    // Record recent play in localStorage
+    try {
+      const recent = JSON.parse(localStorage.getItem('dougame:recent') || '[]');
+      const next = [slug, ...recent.filter((s) => s !== slug)].slice(0, 30);
+      localStorage.setItem('dougame:recent', JSON.stringify(next));
+    } catch (_) {}
+
+    // Favorites in localStorage
+    function getFavs() {
+      try {
+        return JSON.parse(localStorage.getItem('dougame:favorites') || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+    function renderFav() {
+      const active = getFavs().includes(slug);
+      if (favIcon) favIcon.textContent = active ? '★' : '☆';
+      if (favText) favText.textContent = active ? '已收藏' : '收藏';
+      if (btnFav) {
+        btnFav.classList.toggle('text-amber-600', active);
+        btnFav.classList.toggle('dark:text-amber-400', active);
+        btnFav.classList.toggle('border-amber-300', active);
+      }
+    }
+    renderFav();
+    if (btnFav) {
+      btnFav.addEventListener('click', () => {
+        const list = getFavs();
+        const exists = list.includes(slug);
+        const next = exists ? list.filter((s) => s !== slug) : [slug, ...list];
+        localStorage.setItem('dougame:favorites', JSON.stringify(next));
+        renderFav();
+      });
+    }
+
+    // Likes & Plays backed by Cloudflare D1 API
+    function getLikedSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem('dougame:likes') || '[]'));
+      } catch (_) {
+        return new Set();
+      }
+    }
+    function updateCounts(plays, likes) {
+      if (playsBig && typeof plays === 'number') playsBig.textContent = String(plays);
+      if (likesBig && typeof likes === 'number') likesBig.textContent = String(likes);
+      if (likeCount && typeof likes === 'number') likeCount.textContent = String(likes);
+    }
+    function renderLikeBtn() {
+      const liked = getLikedSet().has(slug);
+      if (likeHeart) likeHeart.textContent = liked ? '♥' : '♡';
+      if (btnLike) {
+        btnLike.classList.toggle('text-rose-600', liked);
+        btnLike.classList.toggle('dark:text-rose-400', liked);
+        btnLike.classList.toggle('border-rose-300', liked);
+      }
+    }
+    renderLikeBtn();
+
+    // Register play once per tab session
+    const playSessionKey = 'dougame:played:' + slug;
+    if (!sessionStorage.getItem(playSessionKey)) {
+      sessionStorage.setItem(playSessionKey, '1');
+      fetch('/api/play', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ slug }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && d.ok) updateCounts(d.plays, d.likes); })
+        .catch(() => {});
+    } else {
+      fetch('/api/stats?slug=' + encodeURIComponent(slug))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const st = d && d.stats && d.stats[slug];
+          if (st) updateCounts(st.plays, st.likes);
+        })
+        .catch(() => {});
+    }
+
+    if (btnLike) {
+      btnLike.addEventListener('click', () => {
+        const likedSet = getLikedSet();
+        const willLike = !likedSet.has(slug);
+        if (willLike) likedSet.add(slug);
+        else likedSet.delete(slug);
+        localStorage.setItem('dougame:likes', JSON.stringify(Array.from(likedSet)));
+        renderLikeBtn();
+
+        fetch('/api/like', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ slug, delta: willLike ? 1 : -1 }),
+        })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d && d.ok) updateCounts(d.plays, d.likes); })
+          .catch(() => {});
+      });
+    }
+  })();
+</script>

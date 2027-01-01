@@ -1,0 +1,27 @@
+{
+  "slug": "wangqingyi98-tie-dye",
+  "title": "棉线里开花",
+  "summary": "折叠捆扎白布、浸入靛蓝染缸，拆开棉线的瞬间绽放惊艳的传统扎染花纹。",
+  "category": "craft",
+  "tags": [
+    "扎染",
+    "手艺",
+    "东方美学"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/wangqingyi98-tie-dye/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/wangqingyi98-tie-dye.jpg",
+  "sourceRepo": "wangqingyi98/douyin-xiaozhan-internal",
+  "sourceUrl": "https://github.com/wangqingyi98/douyin-xiaozhan-internal/tree/main/internal/douyin-crafts/2026-12-29/tie-dye",
+  "sourceSubpath": "internal/douyin-crafts/2026-12-29/tie-dye",
+  "sourceCommit": "842f7e635701",
+  "author": "wangqingyi98",
+  "authorUrl": "https://github.com/wangqingyi98",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:29:20.001Z",
+  "updatedAt": "2026-12-30T01:37:53Z",
+  "bundleSizeKb": 667
+}

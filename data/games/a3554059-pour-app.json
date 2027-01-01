@@ -1,0 +1,27 @@
+{
+  "slug": "a3554059-pour-app",
+  "title": "精准倒水挑战",
+  "summary": "抖音小站双场景原生倒水挑战，感受液体流动反馈与精准控量的节奏爽感。",
+  "category": "decompress",
+  "tags": [
+    "倒水",
+    "双场景小站",
+    "一指可玩"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/a3554059-pour-app/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/a3554059-pour-app.jpg",
+  "sourceRepo": "a3554059/douyin-perfect-pour",
+  "sourceUrl": "https://github.com/a3554059/douyin-perfect-pour/tree/main/pour-app",
+  "sourceSubpath": "pour-app",
+  "sourceCommit": "ac8ad731934e",
+  "author": "a3554059",
+  "authorUrl": "https://github.com/a3554059",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:36:47.290Z",
+  "updatedAt": "2026-12-26T13:42:33Z",
+  "bundleSizeKb": 331
+}

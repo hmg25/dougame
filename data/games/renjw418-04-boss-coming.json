@@ -1,0 +1,26 @@
+{
+  "slug": "renjw418-04-boss-coming",
+  "title": "老板来了！摸鱼 60 秒",
+  "summary": "盯紧工位动静，趁老板转身疯狂摸鱼、回头前瞬间切回表格，极限 60 秒心跳拉满。",
+  "category": "arcade",
+  "tags": [
+    "摸鱼",
+    "反应街机",
+    "手机版4399"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": false,
+  "playUrl": "https://assets.dougame.fun/games/renjw418-04-boss-coming/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/renjw418-04-boss-coming.jpg",
+  "sourceRepo": "RenJW418/pocket-4399-douyin",
+  "sourceUrl": "https://github.com/RenJW418/pocket-4399-douyin/tree/main/games/04-boss-coming",
+  "sourceSubpath": "games/04-boss-coming",
+  "sourceCommit": "e868a61a3943",
+  "author": "RenJW418",
+  "authorUrl": "https://github.com/RenJW418",
+  "license": "MIT",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:33:13.964Z",
+  "updatedAt": "2026-12-30T09:40:39Z",
+  "bundleSizeKb": 47
+}

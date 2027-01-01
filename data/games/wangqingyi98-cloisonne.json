@@ -1,0 +1,27 @@
+{
+  "slug": "wangqingyi98-cloisonne",
+  "title": "掐丝点蓝",
+  "summary": "沉浸式体验景泰蓝掐丝与矿彩点蓝工艺，在手机竖屏里亲手完成一件精致珐琅器。",
+  "category": "craft",
+  "tags": [
+    "景泰蓝",
+    "手艺",
+    "治愈"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/wangqingyi98-cloisonne/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/wangqingyi98-cloisonne.jpg",
+  "sourceRepo": "wangqingyi98/douyin-xiaozhan-internal",
+  "sourceUrl": "https://github.com/wangqingyi98/douyin-xiaozhan-internal/tree/main/internal/douyin-crafts/2026-12-29/cloisonne",
+  "sourceSubpath": "internal/douyin-crafts/2026-12-29/cloisonne",
+  "sourceCommit": "842f7e635701",
+  "author": "wangqingyi98",
+  "authorUrl": "https://github.com/wangqingyi98",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-01T15:28:49.131Z",
+  "updatedAt": "2026-12-30T01:37:53Z",
+  "bundleSizeKb": 754
+}
