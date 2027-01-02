@@ -1,0 +1,26 @@
+{
+  "slug": "ztr-rtz-yanse-bieshangdang",
+  "title": "Yanse Bieshangdang",
+  "summary": "轻量解压触感互动小游戏，打开即玩、随时放松一局。",
+  "category": "decompress",
+  "tags": [
+    "一指可玩",
+    "开源"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/ztr-rtz-yanse-bieshangdang/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/ztr-rtz-yanse-bieshangdang.jpg",
+  "sourceRepo": "ztr-rtz/douyin-xiaozhan",
+  "sourceUrl": "https://github.com/ztr-rtz/douyin-xiaozhan/tree/main/works/yanse-bieshangdang",
+  "sourceSubpath": "works/yanse-bieshangdang",
+  "sourceCommit": "0138cce06810",
+  "author": "ztr-rtz",
+  "authorUrl": "https://github.com/ztr-rtz",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-02T09:45:31.175Z",
+  "updatedAt": "2027-01-02T07:57:11Z",
+  "bundleSizeKb": 73
+}

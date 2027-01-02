@@ -1,0 +1,26 @@
+{
+  "slug": "ztr-rtz-shu-zi-hua-rong-dao",
+  "title": "数字华容道",
+  "summary": "轻量解压触感互动小游戏，打开即玩、随时放松一局。",
+  "category": "decompress",
+  "tags": [
+    "一指可玩",
+    "开源"
+  ],
+  "orientation": "portrait",
+  "isDouyinXiaozhan": true,
+  "customDetailEntryButton": true,
+  "playUrl": "https://assets.dougame.fun/games/ztr-rtz-shu-zi-hua-rong-dao/index.html",
+  "coverUrl": "https://assets.dougame.fun/covers/ztr-rtz-shu-zi-hua-rong-dao.jpg",
+  "sourceRepo": "ztr-rtz/douyin-xiaozhan",
+  "sourceUrl": "https://github.com/ztr-rtz/douyin-xiaozhan/tree/main/works/shu-zi-hua-rong-dao",
+  "sourceSubpath": "works/shu-zi-hua-rong-dao",
+  "sourceCommit": "0138cce06810",
+  "author": "ztr-rtz",
+  "authorUrl": "https://github.com/ztr-rtz",
+  "license": "Unspecified",
+  "stars": 0,
+  "addedAt": "2027-01-02T09:45:10.272Z",
+  "updatedAt": "2027-01-02T07:57:11Z",
+  "bundleSizeKb": 76
+}
